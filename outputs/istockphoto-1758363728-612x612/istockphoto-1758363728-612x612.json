@@ -1,0 +1,24 @@
+{
+    "quality_metrics": {
+        "laplacian_variance": 851.5706221038046,
+        "blur_score": 85.15706221038046,
+        "brightness": 162.32346177396158,
+        "contrast": 42.36750025004506,
+        "overall_clarity": 81.22142003394723
+    },
+    "ocr_metrics": {
+        "word_count": 120,
+        "avg_word_length": 4.5,
+        "readability_score": 100.0,
+        "extracted_text_preview": "Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Unable to parse text. Un..."
+    },
+    "layout_metrics": {
+        "num_sections": 7.0,
+        "spacing_variance": 13785.222222222219,
+        "graphical_ratio": 0.027122759052785966,
+        "layout_score": 70.0,
+        "figures_score": 27.122759052785966
+    },
+    "final_score": 69.5860447716833,
+    "classification": "Good"
+}

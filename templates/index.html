@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textbook Quality Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1>Textbook Quality Assessment</h1>
+            <p>AI-Powered Visual Evaluation using Computer Vision</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p>Drag & Drop your textbook (PDF/JPG/PNG) here</p>
+                    <p class="sub-text">or <span class="browse-link">browse files</span></p>
+                    <input type="file" id="file-input" hidden accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing textbook quality with Computer Vision...</p>
+                    <p class="loading-sub">This might take a moment depending on the number of pages.</p>
+                </div>
+            </div>
+
+            <div id="result-section" class="result-section hidden">
+                <h2>Assessment Results</h2>
+                <div class="score-card">
+                    <div class="final-score-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle" id="score-circle-path"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage" id="final-score-text">0</text>
+                        </svg>
+                    </div>
+                    <div class="score-details">
+                        <h3 id="classification-text">Excellent</h3>
+                        <p class="filename-display" id="result-filename">filename.pdf</p>
+                        <div class="actions">
+                            <a id="btn-pdf-report" href="#" target="_blank" class="btn primary">View Full PDF Report</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <h4>Clarity</h4>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="metric-clarity"></div></div>
+                        <p id="clarity-val" class="metric-val">0</p>
+                    </div>
+                    
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <h4>Readability</h4>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="metric-readability"></div></div>
+                        <p id="readability-val" class="metric-val">0</p>
+                    </div>
+                    
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <h4>Layout</h4>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="metric-layout"></div></div>
+                        <p id="layout-val" class="metric-val">0</p>
+                    </div>
+                    
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <h4>Figures & Graphics</h4>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="metric-figures"></div></div>
+                        <p id="figures-val" class="metric-val">0</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-box">
+                    <h3>Overall Metrics Visualization</h3>
+                    <img id="result-plot" src="" alt="Metrics Radar Chart">
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>Assessment History</h2>
+                <div class="history-grid" id="history-grid">
+                    <!-- History cards will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
