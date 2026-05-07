@@ -28,7 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     dropZone.addEventListener('drop', handleDrop, false);
-    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => {
+        if (e.target !== fileInput) {
+            fileInput.value = null; // Reset value so same file can be selected again if needed
+            fileInput.click();
+        }
+    });
     fileInput.addEventListener('change', handleFileSelect);
     
     function handleDrop(e) {

@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# Outputs and Datasets
+dataset/
+outputs/
+
+# Logs
+*.log
+app.log
+
+# Mac OS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Testing/Temp
+tmp/
+*.jpg
+*.png
+*.pdf

@@ -16,7 +16,7 @@ from modules.layout_analysis import analyze_layout_and_figures
 from modules.report_generator import generate_report
 
 app = Flask(__name__)
-app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024 # 50 MB max
+app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024 # 500 MB max to allow larger datasets
 app.config['UPLOAD_FOLDER'] = os.path.join(os.getcwd(), 'dataset')
 app.config['OUTPUT_FOLDER'] = os.path.join(os.getcwd(), 'outputs')
 
@@ -114,7 +114,14 @@ def upload_file():
         return jsonify({'error': 'No selected file'})
         
     if file:
-        filename = secure_filename(file.filename)
+        original_filename = file.filename
+        ext = os.path.splitext(original_filename)[1]
+        base = secure_filename(os.path.splitext(original_filename)[0])
+        if not base:
+            # Fallback for basenames that become empty after secure_filename (e.g. non-ascii)
+            base = f"upload_{int(time.time())}"
+            
+        filename = f"{base}{ext}"
         file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
         file.save(file_path)
         
